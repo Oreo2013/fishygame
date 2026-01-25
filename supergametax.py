@@ -91,8 +91,8 @@ class Enemy:
     def draw(self, surface):
         surface.blit(self.image, self.rect.topleft)
 
-player = Player(800, 550, 50, 50, 5, "fish.png")
-enemy = Enemy(300, 300, 50, 50, 3, "enamek.png", 830)
+player = Player(800, 550, 50, 30, 7, "fish.png")
+enemy = Enemy(400, 200, 50, 30, 5, "enamek.png", 830)
 
 finish_rect = Rect(450, 50, 100, 50)
 button_rect = Rect(0, 0, 300, 100)
@@ -108,7 +108,7 @@ level_1 = [
 ]
 
 level_2 = [
-    Rect(100, 100, 320, 15), Rect(580, 100, 320, 15),
+    Rect(100, 100, 350, 15), Rect(550, 100, 350, 15),
     Rect(100, 100, 15, 515), Rect(100, 600, 800, 15),
     Rect(885, 100, 15, 515), Rect(700, 450, 185, 15),
     Rect(300, 450, 400, 15), Rect(300, 300, 15, 150),
@@ -127,32 +127,31 @@ level_3 = [
 ]
 
 level_4 = [
-    # Периметр (зовнішні стіни)
-    Rect(100, 100, 800, 15), Rect(100, 600, 800, 15),
-    Rect(100, 100, 15, 515), Rect(885, 100, 15, 515),
+    Rect(100, 100, 350, 15), Rect(550, 100, 350, 15),  
+    Rect(885, 100, 15, 515), Rect(100, 100, 15, 515), 
+    Rect(100, 600, 800, 15), Rect(100, 200, 600, 15),  
+    Rect(300, 300, 600, 15), Rect(550, 200, 30, 15), 
+    Rect(450, 400, 15, 120), Rect(250, 500, 15, 100),
+    Rect(450, 520, 250, 15), Rect(650, 500, 15, 100),  
+    Rect(400, 115, 15, 85),Rect(115, 415, 250, 15)
+]
 
-    # Центральний заплутаний блок
-    Rect(250, 100, 15, 150), Rect(250, 250, 200, 15),
-    Rect(450, 180, 15, 150), Rect(350, 350, 15, 150),
-    Rect(200, 450, 150, 15), Rect(550, 100, 15, 200),
-    
-    # Складна "змійка" праворуч
-    Rect(550, 300, 20, 15), Rect(750, 200, 15, 250),
-    Rect(650, 450, 250, 15), Rect(550, 450, 15, 150),
-    Rect(700, 100, 15, 100), Rect(700, 200, 100, 15),
+level_5 = [
+    Rect(100, 100, 350, 15), Rect(550, 100, 350, 15),
+    Rect(100, 100, 15, 515), Rect(100, 600, 800, 15),
+    Rect(885, 100, 15, 515),Rect(585, 200, 300, 15), 
+    Rect(400, 115, 15, 85), Rect(585, 115, 15, 85),
+    Rect(250, 215, 15, 100), Rect(735, 215, 15, 100),
+    Rect(250, 315, 500, 15), Rect(115, 315, 15, 185),
+    Rect(450, 315, 15, 100), Rect(450, 415, 300, 15), 
+    Rect(115, 415, 250, 15),Rect(115, 500, 650, 15), 
+    Rect(300, 515, 15, 85),Rect(800, 315, 15, 50), 
+    Rect(500, 150, 100, 15),Rect(600, 515, 15, 85)
 
-    # Пастки та вузькі проходи зліва
-    Rect(100, 350, 150, 15), Rect(200, 200, 15, 100),
-    Rect(100, 520, 150, 15), Rect(350, 530, 15, 70),
-    
-    # Розділювачі в центрі
-    Rect(450, 450, 15, 150), Rect(550, 380, 100, 15),
-    Rect(450, 350, 150, 15), Rect(550, 200, 50, 15)
 ]
 
 
-
-levels = [level_1, level_2, level_3, level_4]
+levels = [level_1, level_2, level_3, level_4, level_5]
 current_level = 0
 
 WALL_COLOR = (200, 200, 200)
@@ -182,7 +181,7 @@ while running:
 
         window.blit(bg_menu, (0, 0))
         color = LIGHT_GREEN if button_rect.collidepoint(mouse.get_pos()) else GREEN
-        draw.rect(window, color, button_rect, border_radius=20)
+        draw.rect(window, color, button_rect, border_radius=15)
         text = font_main.render("START", True, (255, 255, 255))
         window.blit(text, text.get_rect(center=button_rect.center))
 
